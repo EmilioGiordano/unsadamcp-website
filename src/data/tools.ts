@@ -13,7 +13,7 @@ export const tools: Tool[] = [
     name: "unsada_list_courses",
     summary: "Tus cursos, los más recientes primero.",
     detail:
-      "Es el punto de partida: junta el tablero con el resumen de notas, así no se pierden los cursos de años anteriores. El id de cada curso lo usan las demás herramientas.",
+      "Incluye los cursos de años anteriores. Las demás herramientas usan el id de cada curso.",
     ask: "¿Qué materias estoy cursando este año?",
     input: "{}",
     output: '[{"id":2481,"name":"Bases de Datos","year":2026},{"id":2477,"name":"Física II","year":2026},…]',
@@ -22,7 +22,7 @@ export const tools: Tool[] = [
     name: "unsada_get_course",
     summary: "Secciones, actividades y recursos de un curso.",
     detail:
-      "Recorre cada pestaña o semana del curso, incluidas las etiquetas, que suelen tener horarios de cursada y links de las clases.",
+      "Recorre cada pestaña o semana, incluidas las etiquetas con horarios de cursada y links de las clases.",
     ask: "¿Qué hay en la unidad 2 de Física?",
     input: '{"courseId":2477}',
     output:
@@ -41,7 +41,7 @@ export const tools: Tool[] = [
     name: "unsada_read_file",
     summary: "Lee PDF, Word, PowerPoint, Excel, imágenes y texto.",
     detail:
-      "Trae el archivo por partes (páginas, diapositivas o bloques), las que entran en una respuesta. Las páginas escaneadas llegan como imagen para que el modelo las lea.",
+      "Trae el archivo por partes: páginas, diapositivas o bloques. Las páginas escaneadas llegan como imagen.",
     ask: "Resume el apunte de la semana 3.",
     input: '{"url":"…/pluginfile.php/88140/…/Semana 3.pdf"}',
     output: '{"file":"Semana 3 - Transacciones.pdf","format":"pdf","unit":"page","total":14,"from":1,"to":8,"next":9}',
@@ -50,7 +50,7 @@ export const tools: Tool[] = [
     name: "unsada_download",
     summary: "Guarda archivos, recursos o carpetas enteras en tu disco.",
     detail:
-      "Lo único que escribe, y solo en tu computadora: dentro de la carpeta donde abriste el agente. Nunca pisa un archivo: si ya hay uno del mismo tamaño lo omite, y si es distinto agrega (2).",
+      "Guarda dentro de la carpeta donde abriste el agente. Si ya hay un archivo del mismo tamaño lo omite, y si es distinto agrega (2).",
     ask: "Descarga todo el material de Bases de Datos.",
     input: '{"directory":"Bases de Datos","urls":["…/mod/folder/view.php?id=95020"]}',
     output: '{"directory":"C:\\\\Facultad\\\\Bases de Datos","saved":11,"skipped":1,"failed":0,"files":[…]}',
@@ -59,7 +59,7 @@ export const tools: Tool[] = [
   {
     name: "unsada_list_assignments",
     summary: "Tareas de un curso con vencimiento, estado y nota.",
-    detail: "Una fila por tarea: cuándo vence, si ya entregaste y qué nota tiene. La consigna completa se abre con unsada_open.",
+    detail: "Una fila por tarea. La consigna completa se abre con unsada_open.",
     ask: "¿Me falta entregar algo de Bases de Datos?",
     input: '{"courseId":2481}',
     output: '[{"name":"TP2: Normalización","dueDate":"2026-10-20T23:59-03:00","submission":"notSubmitted","url":"…"}]',
@@ -76,7 +76,7 @@ export const tools: Tool[] = [
     name: "unsada_get_calendar",
     summary: "Próximos vencimientos y eventos, con hora exacta.",
     detail:
-      "Lee el calendario mes por mes y día por día, porque la exportación del aula pierde las horas. Todo en hora de Argentina y en orden.",
+      "Lee el calendario día por día, porque la exportación del aula pierde las horas. Todo en hora de Argentina.",
     ask: "¿A qué hora cierra el cuestionario de Análisis?",
     input: '{"daysAhead":7}',
     output: '{"events":[{"date":"Wed 2026-10-21","time":"18:00","title":"Cuestionario Unidad 4 cierra","course":"Análisis Matemático II"}]}',
@@ -85,7 +85,7 @@ export const tools: Tool[] = [
     name: "unsada_login",
     summary: "Abre el navegador para volver a iniciar sesión.",
     detail:
-      "Casi nunca hace falta: si la sesión vence, el servidor abre la ventana solo. Sirve para cambiar de cuenta o cuando la ventana no se ve.",
+      "Si la sesión vence, el servidor abre la ventana solo. Esta herramienta sirve para cambiar de cuenta o cuando la ventana no se ve.",
     ask: "Inicia sesión con mi otra cuenta.",
     input: "{}",
     output: '{"signedIn":true}',

@@ -12,26 +12,22 @@ import { base } from "../lib/base";
   <div class="wrap">
     <div class="split">
       <div>
-        <h2 class="section-title">Instalarlo lleva dos minutos.</h2>
+        <h2 class="section-title">Instalación</h2>
         <ol class="steps">
         <li>
           <h3>Requisitos: Node 22 y Edge o Chrome</h3>
           <p>
-            Si no tienes Node, descárgalo de <a href="https://nodejs.org/">nodejs.org</a> (la versión LTS). Edge ya viene con
-            Windows.
+            Node se descarga de <a href="https://nodejs.org/">nodejs.org</a> (versión LTS). Edge ya viene con Windows.
           </p>
         </li>
         <li>
-          <h3>Instalación e inicio de sesión, una sola vez</h3>
-          <p>
-            <code>npx</code> descarga y ejecuta el paquete. Se abre una ventana de incógnito para iniciar sesión con Google y
-            se cierra al terminar.
-          </p>
+          <h3>Inicio de sesión</h3>
+          <p>Se abre una ventana de incógnito para entrar con Google.</p>
           <CopyCommand command="npx -y unsada-mcp@latest login" />
         </li>
         <li>
           <h3>Configuración del agente</h3>
-          <p>Elige tu cliente, pega la configuración y reinícialo. Después pregúntale lo que quieras.</p>
+          <p>Elige tu cliente, pega la configuración y reinícialo.</p>
         </li>
         </ol>
       </div>
@@ -86,13 +82,7 @@ import { base } from "../lib/base";
       </div>
 
       <div class="try">
-        <p>Para empezar, prueba con:</p>
-        <ul>
-          <li>“¿Qué tengo que entregar esta semana?”</li>
-          <li>“Descarga el material de la última unidad de Física.”</li>
-          <li>“Resume el apunte que subieron ayer.”</li>
-        </ul>
-        <a href={`${base}docs/que-puedes-pedirle/`}>Más ideas de pedidos</a>
+        <a href={`${base}docs/que-puedes-pedirle/`}>Ideas de pedidos para empezar</a>
       </div>
       </div>
     </div>
@@ -319,28 +309,6 @@ import { base } from "../lib/base";
     padding: 0 4px;
     font-size: 0.95rem;
     color: var(--text-2);
-  }
-
-  .try ul {
-    list-style: none;
-    margin: 12px 0 14px;
-    padding: 0;
-    display: grid;
-    gap: 8px;
-  }
-
-  .try li {
-    padding-left: 18px;
-    position: relative;
-    color: var(--text);
-  }
-
-  .try li::before {
-    content: "›";
-    position: absolute;
-    left: 0;
-    font-family: var(--font-mono);
-    color: var(--accent);
   }
 
   .try a {

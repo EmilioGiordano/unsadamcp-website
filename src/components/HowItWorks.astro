@@ -1,9 +1,8 @@
 <section class="section" id="como-funciona">
   <div class="wrap">
-    <h2 class="section-title">Funciona en tu computadora, con tu cuenta.</h2>
+    <h2 class="section-title">Cómo funciona</h2>
     <p class="section-lede">
-      Tu contraseña no pasa por ningún servicio externo. Inicias sesión en el aula con Google una vez, como siempre, y
-      desde ahí tu agente puede leer tus materias como si las abrieras a mano.
+      Inicias sesión en el aula con Google una sola vez. La sesión queda guardada en tu computadora.
     </p>
 
     <figure class="figure">
@@ -17,45 +16,30 @@
         <div class="node agent">
           <p class="node-role"><span>nodo 01</span><span>cliente mcp</span></p>
           <p class="node-name">Tu agente</p>
-          <p class="node-note">Claude, Codex, OpenCode, Cursor o cualquier cliente MCP. Entiende tu pedido y decide qué abrir.</p>
+          <p class="node-note">Claude, Codex, OpenCode, Cursor o cualquier cliente MCP.</p>
         </div>
         <div class="edge e1"><span>stdio · json-rpc</span><i class="signal"></i></div>
         <div class="node server">
           <p class="node-role"><span>nodo 02</span><span>en tu computadora</span></p>
           <p class="node-name">unsada-mcp</p>
-          <p class="node-note">Navega el aula, lee los archivos por partes y guarda tu sesión sin sacarla de tu computadora.</p>
+          <p class="node-note">Navega el aula y lee los archivos por partes.</p>
         </div>
         <div class="edge e2"><span>https · tu sesión</span><i class="signal"></i></div>
         <div class="node moodle">
           <p class="node-role"><span>nodo 03</span><span class="status">en línea</span></p>
           <p class="node-name">Aula virtual UNSAdA</p>
           <p class="node-host">moodle.unsada.edu.ar</p>
-          <p class="node-note">Cursos, secciones, foros, archivos, entregas, notas y calendario. Solo lectura.</p>
+          <p class="node-note">Cursos, foros, archivos, entregas, notas y calendario. Solo lectura.</p>
         </div>
         <div class="drop"><span>google sso · una vez</span></div>
         <div class="node browser">
           <p class="node-role"><span>nodo 04</span><span>solo al entrar</span></p>
           <p class="node-name">Edge o Chrome</p>
-          <p class="node-note">Ventana de incógnito: entras con Google, se cierra sola y no guarda nada. Vuelve solo si vence la sesión.</p>
+          <p class="node-note">Ventana de incógnito para entrar con Google. Se cierra sola.</p>
         </div>
       </div>
-      <figcaption>Todo lo que está dentro de la línea punteada pasa en tu computadora. Al aula solo llegan pedidos para leer páginas.</figcaption>
+      <figcaption>Lo que está dentro de la línea punteada pasa en tu computadora.</figcaption>
     </figure>
-
-    <ol class="steps">
-      <li>
-        <h3>Inicio de sesión, una sola vez</h3>
-        <p>Se abre el aula en una ventana de incógnito y entras con Google, como siempre. Si la sesión vence, te lo vuelve a pedir.</p>
-      </li>
-      <li>
-        <h3>Un pedido en lenguaje natural</h3>
-        <p>Como a un compañero: “¿qué tengo que entregar?”, “descarga el material”, “¿qué me corrigieron en el TP?”.</p>
-      </li>
-      <li>
-        <h3>La respuesta, con datos del aula</h3>
-        <p>Abre solo lo que hace falta y te contesta con lo que encontró: fechas, notas, apuntes o archivos en tu carpeta.</p>
-      </li>
-    </ol>
   </div>
 </section>
 
@@ -331,44 +315,6 @@
     color: var(--text-3);
   }
 
-  .steps {
-    list-style: none;
-    counter-reset: step;
-    margin: clamp(64px, 8vw, 96px) 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(24px, 4vw, 56px);
-  }
-
-  .steps li {
-    counter-increment: step;
-    padding-top: 20px;
-    border-top: 1px solid var(--line-strong);
-  }
-
-  .steps h3 {
-    font-size: 1.2rem;
-    letter-spacing: -0.015em;
-    display: flex;
-    gap: 12px;
-    align-items: baseline;
-  }
-
-  .steps h3::before {
-    content: counter(step);
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    font-weight: 400;
-    color: var(--accent);
-  }
-
-  .steps p {
-    margin-top: 10px;
-    color: var(--text-2);
-    font-size: 0.98rem;
-  }
-
   @media (max-width: 900px) {
     .diagram {
       --inset: 18px;
@@ -450,10 +396,6 @@
 
     .signal::before {
       inset: 0 -2px;
-    }
-
-    .steps {
-      grid-template-columns: 1fr;
     }
   }
 </style>
